@@ -10,7 +10,8 @@ import android.util.Log
 
 class ScheduleViewModel : ViewModel() {
 
-    val pairs = mutableStateOf<List<ClassPair>>(emptyList())
+    val pairsOnWeek = mutableStateOf<Map<Int, List<ClassPair>>>(emptyMap())
+    val selectedDay = mutableStateOf(0)
 
     fun loadSchedule() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -28,13 +29,20 @@ class ScheduleViewModel : ViewModel() {
 
                 val parser = JsoupParser()
 
-                val result = parser.parsePairs(doc)
+                val (week, activeIndex) = parser.parsePairs(doc)
 
-                pairs.value = result
+                pairsOnWeek.value = week
+                selectedDay.value = activeIndex
+
             } catch (e: Exception) {
                 Log.d("ERROR", e.message.toString())
             }
-
+            Log.d("VM", "loadschedule вызван")
         }
+    }
+
+    fun selectDay(index: Int) {
+        selectedDay.value = index
+        Log.d("VM", "Выбран день: $index")
     }
 }
