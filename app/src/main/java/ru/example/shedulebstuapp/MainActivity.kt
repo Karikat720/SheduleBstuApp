@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import ru.example.shedulebstuapp.ui.screen.ScheduleScreen
 import ru.example.shedulebstuapp.ui.theme.SheduleBstuAppTheme
 
 
@@ -13,7 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SheduleBstuAppTheme {
-               ScheduleScreen()
+                ScheduleScreen()
             }
         }
     }
